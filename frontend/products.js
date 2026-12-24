@@ -4,7 +4,7 @@
 
 const BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? "http://localhost:3000"
-    :  "https://calliope-api.vercel.app";
+    : "https://calliope-api.vercel.app";
 
 const API_URL = `${BASE_URL}/calliope`;
 
