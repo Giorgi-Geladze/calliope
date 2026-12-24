@@ -41,12 +41,16 @@ app.use(cors({
 app.use(express.json())
 // app.use("/img", express.static(path.join(__dirname, "../frontend/img/")));
 app.use("/img", express.static(path.join(__dirname, "public/img")));
-app.use(express.static(path.join(__dirname, "../frontend")));
+// app.use(express.static(path.join(__dirname, "../frontend"))); //! ეს ხაზი და ქვედა წითელი ბექის გავლით ფრონტს ტვირთავს
+// app.get(/^(?!\/calliope|\/img).*$/, (req, res) => { //! ესე მეორე ნაწილი
+//     res.sendFile(path.join(__dirname, "../frontend", "index.html"));
+// });
 app.use("/calliope", calliopeRoutes)
 
-app.get(/^(?!\/calliope|\/img).*$/, (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend", "index.html"));
+app.get("/", (req, res) => {
+    res.json({ message: "Calliope backend API is running" });
 });
+
 
 app.listen(port, ()=>{
     console.log(`server is running on ${port}`);
