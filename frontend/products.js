@@ -4,7 +4,7 @@
 
 const BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? "http://localhost:3000"
-    : "https://calliope-backend.onrender.com";
+    :  "https://calliope-api.vercel.app/";
 
 const API_URL = `${BASE_URL}/calliope`;
 
@@ -125,6 +125,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateHighlight();
 
+    /* ---------- Language Support for Products Page ---------- */
+ const translations = {
+  ka: {
+    filter: "ფილტრი",
+    apply: "ფილტრის მიღება",
+    clear: "გასუფთავება",
+    cart: "კალათა",
+    checkout: "გადახდა",
+    noProducts: "არ მოიძებნა პროდუქტები მოცემული პირობებით.",
+    addToCart: "კალათაში დამატება"
+  },
+  en: {
+    filter: "Filter",
+    apply: "Apply Filters",
+    clear: "Clear",
+    cart: "Cart",
+    checkout: "Checkout",
+    noProducts: "No products found for selected filters.",
+    addToCart: "Add to cart"
+  }
+  };
+  
   /* ---------- Sync range <-> inputs ---------- */
   function syncFromRanges(){
     let a = Number(rangeMin.value);
@@ -274,28 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
       closeSidebar();
     }
   });
-
-  /* ---------- Language Support for Products Page ---------- */
- const translations = {
-  ka: {
-    filter: "ფილტრი",
-    apply: "ფილტრის მიღება",
-    clear: "გასუფთავება",
-    cart: "კალათა",
-    checkout: "გადახდა",
-    noProducts: "არ მოიძებნა პროდუქტები მოცემული პირობებით.",
-    addToCart: "კალათაში დამატება"
-  },
-  en: {
-    filter: "Filter",
-    apply: "Apply Filters",
-    clear: "Clear",
-    cart: "Cart",
-    checkout: "Checkout",
-    noProducts: "No products found for selected filters.",
-    addToCart: "Add to cart"
-  }
-};
 
 
   function currentTranslations(){
