@@ -1,9 +1,9 @@
 const express = require("express")
 const app = express()
+require("dotenv").config();
 const mongoDB = require("./config/config")
 const calliopeRoutes = require("./routes/routes")
 const cors = require("cors")
-require("dotenv").config();
 const port = process.env.PORT || 3000;
 
 //! multer library

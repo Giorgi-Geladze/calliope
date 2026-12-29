@@ -2,9 +2,9 @@
 A robust Full Stack web application designed to manage products dynamically through a secure administrative interface. This project showcases the integration of a modern backend with a clean frontend.
 
 ### Live Demo
-- Frontend: https://calliope-frontend.onrender.com/
+- Frontend: https://calliope-app.vercel.app/
 
-- Backend API: https://calliope-backend.onrender.com/
+- Backend API: https://calliope-api.vercel.app/
 
 ### Tech Stack
 - Frontend: Vanilla JavaScript, CSS3, HTML5
@@ -15,7 +15,7 @@ A robust Full Stack web application designed to manage products dynamically thro
 
 - File Management: Multer (for image uploads)
 
-- Deployment: Render (Web Services & Static Sites)
+- Deployment: Vercel (Web Services & Static Sites)
 
 ### Key Features
 - Secure Admin Dashboard: A protected area to manage content with custom header-based authentication.
@@ -33,6 +33,6 @@ A robust Full Stack web application designed to manage products dynamically thro
 ### Challenges & Solutions
 - CORS Management: Successfully configured backend headers to allow secure communication between separate frontend and backend deployments.
 
-- Environment Security: Utilized .env files and environment variables on Render to keep sensitive data like MongoDB URIs and passwords secure.
+- Environment Security: Utilized .env files and environment variables on Vercel to keep sensitive data like MongoDB URIs and passwords secure.
 
 - Relative Path Handling: Resolved complex file path issues during deployment to ensure CSS and images load correctly across different server environments.
