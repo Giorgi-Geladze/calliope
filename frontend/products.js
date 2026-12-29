@@ -5,8 +5,12 @@
 const BASE_URL = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? "http://localhost:3000"
     : "https://calliope-api.vercel.app";
+    
 
 const API_URL = `${BASE_URL}/calliope`;
+
+let allCards = []
+let applyFiltersAndSort;
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -23,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const priceMaxText = document.getElementById("price-max-text");
   const productsGrid = document.getElementById("products-grid");
   // const allCards = Array.from(document.querySelectorAll(".shop-card"));
-  const allCards = []
+  
   const sortSelect = document.getElementById("sort-select");
   const categoryCheckboxes = Array.from(document.querySelectorAll(".categories-list input[type=checkbox]"));
   const applyBtn = document.getElementById("apply-filters");
@@ -186,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return categoryCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
   }
 
-  function applyFiltersAndSort(){
+  applyFiltersAndSort = function(){
     const minVal = Number(rangeMin.value);
     const maxVal = Number(rangeMax.value);
     const activeCats = getActiveCategories(); // array of strings
@@ -305,12 +309,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // initialize UI with default language (button marked active in HTML)
-  function applyLanguage(lang){
-    // translate product buttons
-document.querySelectorAll(".product-add").forEach(btn => {
-  btn.textContent = t.addToCart;
-});
+  function applyLanguage(lang) {
     const t = translations[lang] || translations.ka;
+    // translate product buttons
+  document.querySelectorAll(".product-add").forEach(btn => {
+    btn.textContent = t.addToCart;
+});
+    // const t = translations[lang] || translations.ka;
     const headerH3 = document.querySelector(".filter-header h3");
     if(headerH3) headerH3.textContent = t.filter;
     const applyEl = document.getElementById("apply-filters");
@@ -352,7 +357,7 @@ async function loadProductsFromBackend() {
 
         const response = await fetch(`${API_URL}/`);
         const result = await response.json();
-        const products = result.data
+        const products = Array.isArray(result.data) ? result.data : [];
         
         products.forEach(p => {
             const card = document.createElement("div");
@@ -378,8 +383,6 @@ async function loadProductsFromBackend() {
             `;
 
             document.getElementById("products-grid").appendChild(card);
-            initializeNewCard(card, p);
-
             
             initializeNewCard(card, p);
         });
